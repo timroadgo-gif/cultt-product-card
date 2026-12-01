@@ -1,18 +1,18 @@
 // UI Kit (../IOS:UI Agent/design-system via the design-system link): icons from the approved registry, glass controls
 // through GlassIconButton (live Liquid Glass engine), actions through Button. No local icon or glass implementations.
-import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=769f34a3bd1d';
-import { META as ICON_META } from './design-system/icons/icons.generated.js?v=769f34a3bd1d';
-import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=769f34a3bd1d';
-import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=769f34a3bd1d';
-import { createButton } from './design-system/components/button/button.js?v=769f34a3bd1d';
-import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=769f34a3bd1d';
-import { setupDuoClient } from './duo-client.js?v=769f34a3bd1d';
+import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=b7ff00738e8b';
+import { META as ICON_META } from './design-system/icons/icons.generated.js?v=b7ff00738e8b';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=b7ff00738e8b';
+import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=b7ff00738e8b';
+import { createButton } from './design-system/components/button/button.js?v=b7ff00738e8b';
+import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=b7ff00738e8b';
+import { setupDuoClient } from './duo-client.js?v=b7ff00738e8b';
 setupDuoClient();
-import { goToIndex } from './navigation.js?v=769f34a3bd1d';
-import { renderSimilarProducts } from './similar-products.js?v=769f34a3bd1d';
-import { initSupport } from './support.js?v=769f34a3bd1d';
-import { initCostPerWear } from './cost-per-wear.js?v=769f34a3bd1d';
-import { createPagePopups } from './popups.js?v=769f34a3bd1d';
+import { goToIndex } from './navigation.js?v=b7ff00738e8b';
+import { renderSimilarProducts } from './similar-products.js?v=b7ff00738e8b';
+import { initSupport } from './support.js?v=b7ff00738e8b';
+import { initCostPerWear } from './cost-per-wear.js?v=b7ff00738e8b';
+import { createPagePopups } from './popups.js?v=b7ff00738e8b';
 
 renderSimilarProducts(document.getElementById('similarList'));
 
@@ -117,7 +117,7 @@ initCostPerWear({ popups });
 
 // Gallery (2026-11-12): native horizontal scrolling with CSS scroll snapping — the photos move with the finger and the
 // browser's own momentum settles on a photo (scroll-snap-stop: always → one photo per swipe, velocity-aware). No custom
-// animation. Infinite loop: one clone of the last photo before the first and one of the first after the last; when the
+// animation. Infinite loop: clones of the last photos before the first and of the first ones after the last; when the
 // scroll settles on a clone, scrollLeft jumps to the identical real photo (same pixels, so the jump is invisible).
 // The DOM never grows. One photo: no clones, no paging. Pagination = one flat segment per unique photo.
 const count = slides.length;
@@ -132,11 +132,14 @@ if (looping) {
     c.querySelector('img')?.removeAttribute('decoding');
     rail[where](c);
   };
-  clone(slides[count - 1], 'prepend');
-  clone(slides[0], 'append');
+  // Two clones per side: on iPhone one photo is visible, on iPhone Duo portrait two (styles.css «iPhone Duo»), so the
+  // neighbour of a clone is never empty. Same pixels as the real photos, the wrap stays invisible.
+  const CLONES = Math.min(2, count);
+  for (let k = 1; k <= CLONES; k++) clone(slides[count - k], 'prepend');
+  for (let k = 0; k < CLONES; k++) clone(slides[k], 'append');
 }
 galleryEl.classList.toggle('is-single', !looping);
-const offset = looping ? 1 : 0; // DOM position of photo 0
+const offset = looping ? Math.min(2, count) : 0; // DOM position of photo 0 (after the leading clones)
 const allImages = [...rail.querySelectorAll('img')];
 
 // A photo that fails to load on a flaky mobile connection must never show Safari's broken-image icon and alt text:
@@ -168,7 +171,7 @@ function setActive(index) { // settled photo: counter (the pager paints itself f
   counterCurrent.textContent = String(index + 1);
 }
 
-const slideWidth = () => track.clientWidth || 1;
+const slideWidth = () => slides[0].getBoundingClientRect().width || track.clientWidth || 1; // one photo (= the frame on iPhone)
 const jumpTo = domIndex => {
   // Instant, snap-aligned jump (no smooth behaviour inherited from CSS).
   track.style.scrollBehavior = 'auto';
@@ -185,8 +188,7 @@ function onSettled() {
   const dom = Math.round(track.scrollLeft / slideWidth());
   if (Math.abs(track.scrollLeft - dom * slideWidth()) > 1) return; // not aligned yet (snap still running)
   let index = dom - offset;
-  if (looping && index < 0) { index = count - 1; jumpTo(count - 1 + offset); }
-  else if (looping && index > count - 1) { index = 0; jumpTo(offset); }
+  if (looping && (index < 0 || index > count - 1)) { index = ((index % count) + count) % count; jumpTo(index + offset); }
   if (index !== galleryIndex) setActive(index);
   // The glass engine re-captures on transitionend; native scrolling fires none, so announce the settled frame.
   galleryEl.dispatchEvent(new Event('transitionend', { bubbles: true }));

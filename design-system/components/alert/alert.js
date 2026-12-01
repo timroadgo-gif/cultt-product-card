@@ -1,7 +1,7 @@
 // Alert factory (confirmation of an urgent decision). createAlert({ heading, message, confirm, cancel }) → <div role="alertdialog">.
 // Content only: the modal host centres it, adds ModalBackdrop, traps focus and maps Escape to `cancel`.
-import { createButton } from "../button/button.js?v=769f34a3bd1d";
-import { createTextAction } from "../text-action/text-action.js?v=769f34a3bd1d";
+import { createButton } from "../button/button.js?v=b7ff00738e8b";
+import { createTextAction } from "../text-action/text-action.js?v=b7ff00738e8b";
 
 let uid = 0;
 
