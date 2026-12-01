@@ -346,3 +346,40 @@ html:not([data-sections~="cost-per-wear"]) .cpw-row,html[data-availability="sold
 .bottom-bar__favorite .fav-hearts{transition:transform 120ms ease}
 .bottom-bar__favorite:active .fav-hearts{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){.fav-hearts > .fav-heart,.bottom-bar__favorite .fav-hearts{transition:opacity 120ms ease!important;transform:none!important;animation:none!important}.fav-hearts > .fav-heart--filled{transform:scale(1.0625)!important}}
+/* ── iPhone Duo (2026-12-01): this page inside the unfolded-device frame (duo.html → ?device=duo, duo-client.js).
+   Safe areas come from the duo-template (--duo-safe-*; env() is 0 inside the frame). Same components, content and
+   behaviour as on iPhone — only proportions and placement change.
+   Portrait 626 × 890: one column at full width (no 520 cap, no letterboxing); the gallery keeps the iPhone share of the
+   screen (62 % of the height) and shows each 3:4 photo whole (contain) on the photos' own backdrop #faf8f4; the white
+   surface still slides over it. Landscape 890 × 626: two panes — the photo column is exactly 3:4 at the full height
+   (cover, nothing cropped), fixed on the left with the nav buttons over it; the information scrolls in the right pane
+   (up to the status-bar column, --duo-safe-right) with «В корзину» pinned at its bottom. ── */
+html[data-device="duo"] .product-page{max-width:none}
+html[data-device="duo"] .gallery__topbar{max-width:none;padding-top:calc(var(--duo-safe-top,68px) + 8px)}
+html[data-device="duo"] .bottom-bar{max-width:none;padding-bottom:max(36px,calc(var(--duo-safe-bottom,20px) + 16px))}
+html[data-device="duo"] .hub__inner{padding-top:calc(var(--duo-safe-top,68px) + 32px);padding-bottom:calc(var(--duo-safe-bottom,20px) + 32px)}
+html[data-device="duo"] .hub__device{display:none}
+
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery{aspect-ratio:auto;height:62vh;background:#faf8f4}
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide{background:#faf8f4}
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide img{object-fit:contain}
+
+html[data-device="duo"][data-duo-orientation="landscape"]{--duo-media:calc(100vh * 3 / 4)}
+html[data-device="duo"][data-duo-orientation="landscape"] .product-page{padding-left:var(--duo-media);padding-right:var(--duo-safe-right,70px)}
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery{position:fixed;top:0;left:0;bottom:0;width:var(--duo-media);height:100vh;aspect-ratio:auto}
+html[data-device="duo"][data-duo-orientation="landscape"] .product-content{padding-top:calc(var(--duo-safe-top,24px) + 28px)}
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar{left:0;width:var(--duo-media);transform:none}
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar-title{display:none}
+html[data-device="duo"][data-duo-orientation="landscape"] .bottom-bar{left:var(--duo-media);right:var(--duo-safe-right,70px);width:auto;transform:none;padding:12px 24px calc(var(--duo-safe-bottom,20px) + 12px)}
+html[data-device="duo"][data-duo-orientation="landscape"] .toast{left:calc(var(--duo-media) + (100vw - var(--duo-media) - var(--duo-safe-right,70px)) / 2);max-width:calc(100vw - var(--duo-media) - var(--duo-safe-right,70px) - 32px)}
+html[data-device="duo"][data-duo-orientation="landscape"] .support-fab{right:calc(var(--duo-safe-right,70px) + 30px)}
+html[data-device="duo"][data-duo-orientation="landscape"] .hub__inner{padding-top:calc(var(--duo-safe-top,24px) + 32px);padding-right:calc(var(--duo-safe-right,70px) + 24px)}
+/* Landscape: the information pane scrolls up to the screen edge; a white band over the top safe area keeps text from
+   running under the rounded corner (the photo pane needs none — it does not scroll vertically). */
+html[data-device="duo"][data-duo-orientation="landscape"] .product-page::before{content:"";position:fixed;z-index:15;top:0;left:var(--duo-media);right:var(--duo-safe-right,70px);height:var(--duo-safe-top,24px);background:#fff;pointer-events:none}
+html[data-device="duo"][data-duo-orientation="portrait"] .support-fab{right:var(--fab-inset)} /* full-width page: no 520 centring offset */
+/* Popups (support, cost per wear): the dim/blur backdrop must cover the whole screen, not a centred 520 strip; the
+   card / sheet keeps its own max width and stays centred on the screen. */
+html[data-device="duo"] .support-popup-layer{width:100%}
+html[data-device="duo"] .support-popup-layer .popup--sheet .popup__panel{max-width:504px;margin-inline:auto} /* card keeps its iPhone width */
+html[data-device="duo"] .support-popup-layer .popup--sheet.popup--full .popup__panel{max-width:520px}

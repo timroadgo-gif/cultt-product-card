@@ -6,29 +6,11 @@
 // Transition: iOS-style push — the card enters from the right over the index, the index drifts 30 % left; pop reverses it.
 // An interrupted transition reverses from where it is. Safari's own swipe-back animation (hasUAVisualTransition) is
 // not doubled, and reduced motion switches screens instantly.
-import { createIcon } from './design-system/icons/icon.js?v=34d756f46615';
+import { createIcon } from './design-system/icons/icon.js?v=769f34a3bd1d';
 
-// Scenario registry: add a row here to list another scenario. `screen` is the screen it opens (only the PDP for now).
-// `state` is the product state the shared PDP renders (PRODUCT_STATES below → html[data-availability] + html[data-price];
-// see app.js renderAvailability() and the «Product state» rules in styles.css).
-// `sections` lists optional PDP sections the scenario adds (html[data-sections], styles.css): 'similar' = similar products, 'support' = contact-support button + popup, 'cost-per-wear' = cost-per-wear row + calculator.
-export const PRODUCT_STATES = {
-  available: { availability: 'available', price: 'current' }, // price + Split, «В корзину» + wishlist
-  sold: { availability: 'sold', price: 'at-sale' }, // price + «Цена на момент продажи», «Заказать», no wishlist/Split
-  soldOverThreeMonths: { availability: 'sold', price: 'hidden' }, // as sold, but no price at all: «Нет в наличии»
-};
-export const SCENARIOS = [
-  { id: 'product', title: 'Карточка товара', route: '#/product', screen: 'product', state: 'available', documentTitle: 'Loewe Puzzle — THE CULTT' },
-  { id: 'product-sold', title: 'Карточка товара — продан', route: '#/product/sold', screen: 'product', state: 'sold', documentTitle: 'Loewe Puzzle, продан — THE CULTT' },
-  { id: 'product-similar', title: 'Карточка товара — похожие товары', route: '#/product/similar', screen: 'product', state: 'available', sections: ['similar'], documentTitle: 'Loewe Puzzle — THE CULTT' },
-  { id: 'product-sold-3m', title: 'Продан более 3 месяцев назад', route: '#/product/sold-3m', screen: 'product', state: 'soldOverThreeMonths', documentTitle: 'Loewe Puzzle, нет в наличии — THE CULTT' },
-  // Standard available card + floating contact-support button and popup (support.js) + cost per wear (cost-per-wear.js);
-  // no similar products.
-  { id: 'product-support', title: 'Связаться с поддержкой', route: '#/product/support', screen: 'product', state: 'available', sections: ['support', 'cost-per-wear'], documentTitle: 'Loewe Puzzle — THE CULTT' },
-  // Experiment: standard available card, but the city line + delivery options live in a collapsed «Доставка» accordion above
-  // «Состояние» instead of the open delivery block and «Все способы доставки» (index.html .delivery-accordion).
-  { id: 'product-delivery-accordion', title: 'Доставка — аккордеон', route: '#/product/delivery', screen: 'product', state: 'available', sections: ['delivery-accordion'], documentTitle: 'Loewe Puzzle — THE CULTT' },
-];
+import { PRODUCT_STATES, SCENARIOS } from './navigation-data.js?v=769f34a3bd1d';
+export { PRODUCT_STATES, SCENARIOS };
+
 const INDEX_TITLE = 'Прототипы — THE CULTT';
 
 const PUSH = { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' };
@@ -63,6 +45,23 @@ for (const scenario of SCENARIOS) {
     history.pushState({ fromIndex: true }, '', scenario.route);
     show(scenario.screen, { scenario });
   });
+  item.append(link);
+  list.append(item);
+}
+
+// Device prototypes: separate pages with their own simulator (not hash routes of this page). Hidden inside the frame.
+const DEVICE_PROTOTYPES = [{ title: 'iPhone Duo — карточка товара', href: './duo.html' }];
+for (const device of DEVICE_PROTOTYPES) {
+  const item = document.createElement('li');
+  item.className = 'hub__device';
+  const link = Object.assign(document.createElement('a'), { className: 'hub__link', href: device.href });
+  const label = document.createElement('span');
+  label.textContent = device.title;
+  const chevron = document.createElement('span');
+  chevron.className = 'hub__chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.append(createIcon('chevron-right', { size: 16 }));
+  link.append(label, chevron);
   item.append(link);
   list.append(item);
 }

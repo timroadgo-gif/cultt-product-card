@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <title>Карточка товара — iPhone Duo — THE CULTT</title>
+    <link rel="stylesheet" href="./design-system/tokens/tokens.css?v=769f34a3bd1d" />
+    <link rel="stylesheet" href="./duo-template/src/duo.css?v=769f34a3bd1d" />
+    <link rel="stylesheet" href="./duo-shell.css?v=769f34a3bd1d" />
+    <meta name="build" content="769f34a3bd1d" />
+  <meta name="app-build" content="769f34a3bd1d" />
+  <script>(()=>{const m=document.querySelector('meta[name="app-build"]');if(!m||!window.fetch)return;const cur=m.content;const url=new URL('version.json',document.baseURI);const check=()=>fetch(url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.build||v.build===cur)return;const k='app-build-reload:'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}const u=new URL(location.href);u.searchParams.set('v',v.build);location.replace(u.href)}).catch(()=>{});check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('pageshow',e=>{if(e.persisted)check()})})();</script>
+  </head>
+  <body>
+    <!-- Simulator for viewing on a computer (not part of the product UI). Device, status bar, orientation and stage:
+         the duo-template (Desktop/Проект/iphone-duo-template); inside — the same interactive product card (index.html
+         with ?device=duo). Rotation resizes the iframe without reloading it, so photo, product state and scroll stay. -->
+    <div class="duo-sim">
+      <header class="duo-sim__bar" aria-label="Управление прототипом">
+        <div class="duo-sim__group">
+          <a class="duo-sim__btn" href="./">← Прототипы</a>
+          <span class="duo-sim__name">iPhone Duo · раскрытый экран</span>
+          <span class="duo-sim__meta" id="duoMeta"></span>
+        </div>
+        <div class="duo-sim__group">
+          <label class="duo-sim__select"><span class="visually-hidden">Сценарий</span><select id="duoScenario" aria-label="Сценарий карточки"></select></label>
+          <div class="duo-sim__switch" id="duoSwitch"></div>
+          <div class="duo-sim__seg" role="group" aria-label="Масштаб рамки">
+            <button type="button" class="duo-sim__seg-btn" data-zoom="fit" aria-pressed="true">Fit</button>
+            <button type="button" class="duo-sim__seg-btn" data-zoom="100" aria-pressed="false">100%</button>
+          </div>
+          <span class="duo-sim__scale" id="duoScale"></span>
+        </div>
+      </header>
+      <main class="duo-sim__stage" id="duoStage"></main>
+      <footer class="duo-sim__note" id="duoNote"></footer>
+    </div>
+    <script type="module">
+      import { createDuoDevice, mountDuoStage, createOrientationSwitch } from './duo-template/src/index.js';
+      import { DUO_SPEC } from './duo-template/src/spec.js';
+      import { SCENARIOS } from './navigation-data.js';
+
+      const params = new URLSearchParams(location.search);
+      const startRoute = SCENARIOS.some((s) => s.route === params.get('route')) ? params.get('route') : '#/product';
+      const select = document.getElementById('duoScenario');
+      for (const s of SCENARIOS) select.append(new Option(s.title, s.route, false, s.route === startRoute));
+
+      const meta = document.getElementById('duoMeta');
+      const showMeta = (o) => { const { width, height } = DUO_SPEC.screen[o]; meta.textContent = `${width} × ${height} pt · ${DUO_SPEC.scale}×`; };
+      let toggle = null;
+      const device = createDuoDevice({
+        src: `./index.html?device=duo${startRoute}`,
+        title: 'Карточка товара THE CULTT на iPhone Duo',
+        orientation: params.get('orientation') === 'landscape' ? 'landscape' : 'portrait',
+        onOrientationChange: (o) => { toggle?.set(o); showMeta(o); },
+      });
+      toggle = createOrientationSwitch({
+        value: device.orientation,
+        onChange: async (o) => { toggle.setBusy(true); await device.rotate(o); toggle.setBusy(false); showMeta(o); },
+      });
+      document.getElementById('duoSwitch').append(toggle.root);
+      showMeta(device.orientation);
+
+      const scale = document.getElementById('duoScale');
+      const stage = mountDuoStage(document.getElementById('duoStage'), device, { zoom: 'fit', onScale: (k) => { scale.textContent = `${Math.round(k * 100)}%`; } });
+      for (const btn of document.querySelectorAll('[data-zoom]')) btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-zoom]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        stage.setZoom(btn.dataset.zoom);
+      });
+      // Scenario: only the hash of the framed page changes (no reload of the frame).
+      select.addEventListener('change', () => { try { device.iframe.contentWindow.location.hash = select.value; } catch { /* still loading */ } });
+
+      const src = DUO_SPEC.sources?.[0];
+      document.getElementById('duoNote').innerHTML = `Экран — по данным Apple: 7,6″, ${DUO_SPEC.screen.portrait.width} × ${DUO_SPEC.screen.portrait.height} pt. Рамка, строка состояния и safe area — шаблон iphone-duo-template (по скриншотам Xcode Simulator).`;
+      if (src) document.getElementById('duoNote').append(' ', Object.assign(document.createElement('a'), { href: src.url, target: '_blank', rel: 'noreferrer', textContent: src.label }));
+      window.__duo = device;
+    </script>
+  </body>
+</html>

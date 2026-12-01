@@ -1,6 +1,6 @@
 // Field factory (Figma «Input Form», refined 2026-11-07).
 // createField({ kind: "text" | "select", label, placeholder, ... }) → element; setFieldValue, setFieldError.
-import { createIcon } from "../../icons/icon.js?v=34d756f46615";
+import { createIcon } from "../../icons/icon.js?v=769f34a3bd1d";
 
 const KINDS = ["text", "select"];
 

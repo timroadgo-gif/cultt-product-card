@@ -1,0 +1,26 @@
+/* iPhone Duo — стили ВНУТРИ приложения (подключаются вместе с client.js).
+   Слой 5 — адаптивная навигация. Портрет: навигация приложения не меняется (свой таб-бар снизу).
+   Альбомная: элемент с классом .duo-nav (adaptNavigation) — вертикальная капсула в правом столбце под строкой
+   состояния: ширина --duo-nav-rail-width, пункты по --duo-nav-rail-item, отступы справа/снизу из spec.js.
+   Внешний вид (фон, тень, иконки, активное состояние) остаётся у приложения — меняется только раскладка. */
+html[data-duo-nav="rail"] .duo-nav {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: var(--duo-nav-rail-right);
+  bottom: var(--duo-nav-rail-bottom);
+  width: var(--duo-nav-rail-width);
+  height: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: calc(var(--duo-nav-rail-width) / 2);
+  transform: none;
+}
+html[data-duo-nav="rail"] .duo-nav > * { flex: none; width: 100%; height: var(--duo-nav-rail-item); min-width: 0; }
+
+/* Контент — внутри safe area: вспомогательный класс для корневого контейнера приложения. */
+.duo-safe-content {
+  padding: var(--duo-safe-top, 0px) var(--duo-safe-right, 0px) var(--duo-safe-bottom, 0px) var(--duo-safe-left, 0px);
+}

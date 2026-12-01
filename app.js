@@ -1,16 +1,18 @@
 // UI Kit (../IOS:UI Agent/design-system via the design-system link): icons from the approved registry, glass controls
 // through GlassIconButton (live Liquid Glass engine), actions through Button. No local icon or glass implementations.
-import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=34d756f46615';
-import { META as ICON_META } from './design-system/icons/icons.generated.js?v=34d756f46615';
-import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=34d756f46615';
-import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=34d756f46615';
-import { createButton } from './design-system/components/button/button.js?v=34d756f46615';
-import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=34d756f46615';
-import { goToIndex } from './navigation.js?v=34d756f46615';
-import { renderSimilarProducts } from './similar-products.js?v=34d756f46615';
-import { initSupport } from './support.js?v=34d756f46615';
-import { initCostPerWear } from './cost-per-wear.js?v=34d756f46615';
-import { createPagePopups } from './popups.js?v=34d756f46615';
+import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=769f34a3bd1d';
+import { META as ICON_META } from './design-system/icons/icons.generated.js?v=769f34a3bd1d';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=769f34a3bd1d';
+import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=769f34a3bd1d';
+import { createButton } from './design-system/components/button/button.js?v=769f34a3bd1d';
+import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=769f34a3bd1d';
+import { setupDuoClient } from './duo-client.js?v=769f34a3bd1d';
+setupDuoClient();
+import { goToIndex } from './navigation.js?v=769f34a3bd1d';
+import { renderSimilarProducts } from './similar-products.js?v=769f34a3bd1d';
+import { initSupport } from './support.js?v=769f34a3bd1d';
+import { initCostPerWear } from './cost-per-wear.js?v=769f34a3bd1d';
+import { createPagePopups } from './popups.js?v=769f34a3bd1d';
 
 renderSimilarProducts(document.getElementById('similarList'));
 
@@ -89,7 +91,9 @@ function updateCompactTitle() {
 
 function updateTopbar() {
   updateCompactTitle();
-  const solid = productContent.getBoundingClientRect().top <= topbar.offsetHeight;
+  // iPhone Duo landscape: the bar sits over the photo column and the information scrolls beside it, never under it.
+  const besideContent = document.documentElement.dataset.duoOrientation === 'landscape';
+  const solid = !besideContent && productContent.getBoundingClientRect().top <= topbar.offsetHeight;
   topbar.classList.toggle('is-scrolled', solid);
   // Over the solid bar the glass buttons refract the bar, not the page under it (UI Kit: data-glass-backdrop).
   if (solid) topbar.dataset.glassBackdrop = 'solid';

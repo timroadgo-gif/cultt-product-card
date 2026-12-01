@@ -1,0 +1,78 @@
+/* iPhone Duo — стили оболочки (подключаются на странице-симуляторе, НЕ внутри приложения).
+   Цвета корпуса и строки состояния — физическое/системное приближение по скриншотам Xcode Simulator, не продуктовый
+   UI; шрифт строки состояния — системный (как в iOS), а не шрифт приложения. */
+
+/* ── Сцена (масштаб Fit / 100 %) ── */
+.duo-stage { display: grid; place-items: safe center; overflow: hidden; }
+.duo-stage[data-zoom="100"] { overflow: auto; }
+.duo-stage__slot { position: relative; flex: none; }
+.duo-stage__scaler { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* ── Слой 1: корпус ── */
+.duo-frame {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--duo-outer-radius);
+  background: #050505;
+  /* лёгкий отсвет по кромке и тень на столе, как у рамок Xcode */
+  box-shadow: inset 0 0 0 1px #1c1c1e, inset 0 0 0 2px #000, 0 1px 2px rgb(0 0 0 / .14), 0 18px 50px rgb(0 0 0 / .12);
+  transform-origin: 50% 50%;
+}
+.duo-frame__hardware { position: absolute; pointer-events: none; transform-origin: 50% 50%; }
+.duo-frame__button { position: absolute; z-index: -1; border-radius: 2px; background: #8e8e93; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .25); }
+/* Шов шарнира — короткая светлая метка поперёк рамки на ребре. */
+.duo-frame__hinge { position: absolute; width: 2px; height: 5px; background: #d1d1d6; border-radius: 1px; }
+.duo-frame__hinge--top { top: 0; }
+.duo-frame__hinge--bottom { bottom: 0; }
+.duo-frame__screen {
+  position: absolute;
+  top: var(--duo-bezel);
+  left: var(--duo-bezel);
+  overflow: hidden;
+  border-radius: var(--duo-screen-radius);
+  background: #fff;
+  isolation: isolate; /* приложение и его fixed-слои обрезаются по скруглению экрана */
+}
+.duo-frame__app { position: absolute; inset: 0 auto auto 0; }
+.duo-frame__iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* ── Слой 2: строка состояния ── */
+.duo-status {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  color: #000;
+  font: 600 var(--duo-status-time-size) / 1 -apple-system, "SF Pro Text", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.duo-status[data-tone="light"] { color: #fff; }
+.duo-status__ring { position: absolute; top: var(--duo-status-ring-top); right: var(--duo-status-ring-right); overflow: visible; }
+.duo-status__signal { opacity: .35; }
+.duo-status__time { position: absolute; white-space: nowrap; }
+/* Портрет: время слева от кольца, по его центру. */
+.duo-status[data-layout="row"] .duo-status__time {
+  top: calc(var(--duo-status-ring-top) + 18.5px);
+  right: calc(var(--duo-status-ring-right) + 37px + var(--duo-status-gap));
+  transform: translateY(-50%);
+}
+/* Альбомная: время над кольцом, по его оси. */
+.duo-status[data-layout="column"] .duo-status__time {
+  top: var(--duo-status-time-center);
+  right: calc(var(--duo-status-ring-right) + 18.5px);
+  transform: translate(50%, -50%);
+}
+
+/* ── Переключатель ориентации (вне устройства) ── */
+.duo-orientation-switch { display: inline-flex; padding: 2px; border-radius: 10px; background: #f6f6f6; box-shadow: inset 0 0 0 1px #ececec; }
+.duo-orientation-switch__btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: transparent; color: #070707; font: inherit; white-space: nowrap; cursor: pointer;
+}
+.duo-orientation-switch__btn[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.duo-orientation-switch__btn:focus-visible { outline: 2px solid #070707; outline-offset: 2px; }
+.duo-orientation-switch__btn:disabled { cursor: default; }
+.duo-orientation-switch__glyph { display: inline-block; border: 1.5px solid currentColor; border-radius: 3px; }
+.duo-orientation-switch__glyph--portrait { width: 10px; height: 14px; }
+.duo-orientation-switch__glyph--landscape { width: 14px; height: 10px; }
