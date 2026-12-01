@@ -1,18 +1,19 @@
 // UI Kit (../IOS:UI Agent/design-system via the design-system link): icons from the approved registry, glass controls
 // through GlassIconButton (live Liquid Glass engine), actions through Button. No local icon or glass implementations.
-import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=b7ff00738e8b';
-import { META as ICON_META } from './design-system/icons/icons.generated.js?v=b7ff00738e8b';
-import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=b7ff00738e8b';
-import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=b7ff00738e8b';
-import { createButton } from './design-system/components/button/button.js?v=b7ff00738e8b';
-import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=b7ff00738e8b';
-import { setupDuoClient } from './duo-client.js?v=b7ff00738e8b';
+import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=7a9bda06694e';
+import { META as ICON_META } from './design-system/icons/icons.generated.js?v=7a9bda06694e';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=7a9bda06694e';
+import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=7a9bda06694e';
+import { createButton } from './design-system/components/button/button.js?v=7a9bda06694e';
+import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=7a9bda06694e';
+import { setupDuoClient } from './duo-client.js?v=7a9bda06694e';
+import { initRecentShelf } from './recent-products.js?v=7a9bda06694e';
 setupDuoClient();
-import { goToIndex } from './navigation.js?v=b7ff00738e8b';
-import { renderSimilarProducts } from './similar-products.js?v=b7ff00738e8b';
-import { initSupport } from './support.js?v=b7ff00738e8b';
-import { initCostPerWear } from './cost-per-wear.js?v=b7ff00738e8b';
-import { createPagePopups } from './popups.js?v=b7ff00738e8b';
+import { goToIndex } from './navigation.js?v=7a9bda06694e';
+import { renderSimilarProducts } from './similar-products.js?v=7a9bda06694e';
+import { initSupport } from './support.js?v=7a9bda06694e';
+import { initCostPerWear } from './cost-per-wear.js?v=7a9bda06694e';
+import { createPagePopups } from './popups.js?v=7a9bda06694e';
 
 renderSimilarProducts(document.getElementById('similarList'));
 
@@ -371,3 +372,5 @@ document.querySelectorAll('.accordion').forEach(details => {
     };
   });
 });
+
+initRecentShelf(); // iPhone Duo only

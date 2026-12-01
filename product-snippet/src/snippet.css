@@ -1,0 +1,275 @@
+/* THE CULTT — сниппет товара. Все значения — из tokens/snippet.tokens.css (--cs-*), числа — в SPEC.md.
+   Имена классов — те же, что в каталоге thecultt-mobile-catalog (публичный API разметки; каталог использует этот
+   файл, а не свою копию). Контейнер сетки (колонки, зазоры между карточками, поля экрана) — забота приложения:
+   рекомендации — SPEC.md → «Раскладки и адаптивность». */
+
+.collection-product,
+.catalog-tile {
+  font-family: var(--cs-font-stack, 'Cultt Manrope', var(--cs-font-family), Arial, sans-serif);
+  font-synthesis: none;
+}
+
+/* ── Карточка ── */
+.collection-product {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-media-details-grid);
+}
+
+.collection-product-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--cs-media-radius-grid);
+  background: var(--cs-color-media-background);
+}
+
+.collection-product-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Лента «по одному»: фото от края до края, без скругления; подпись с отступом слева. */
+.collection-product[data-layout="feed"] { gap: var(--cs-gap-media-details-feed); }
+.collection-product[data-layout="feed"] .collection-product-media { border-radius: var(--cs-media-radius-feed); }
+.collection-product[data-layout="feed"] .collection-product-details { padding-left: var(--cs-details-inset-feed); }
+
+/* ── Пагинация фото ── */
+.collection-product-progress {
+  position: absolute;
+  left: 50%;
+  bottom: var(--cs-pager-bottom);
+  display: flex;
+  align-items: center;
+  gap: var(--cs-pager-gap);
+  max-width: calc(100% - 24px);
+  transform: translateX(-50%);
+}
+/* --w (0…1) у деления: длина 8 → 18 и цвет перетекают от фото к фото вместе с листанием. */
+.collection-product-progress span {
+  --w: 0;
+  display: block;
+  flex: 0 1 auto;
+  min-width: 2px;
+  width: calc(var(--cs-pager-segment) + var(--w) * (var(--cs-pager-segment-active) - var(--cs-pager-segment)));
+  height: var(--cs-pager-height);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cs-color-pager-active) calc(var(--w) * 100%), var(--cs-color-pager-inactive));
+}
+/* Окно на --slots делений; лента внутри сдвигается за текущим фото. */
+.collection-product-progress--window {
+  width: calc((var(--slots) - 1) * var(--cs-pager-segment) + var(--cs-pager-segment-active) + (var(--slots) - 1) * var(--cs-pager-gap));
+  max-width: none;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.collection-product-progress__rail {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-pager-gap);
+  will-change: transform;
+}
+.collection-product-progress--window span { flex: none; }
+
+/* Пагинация и избранное — над лентой фото. */
+.collection-product-media .collection-product-progress,
+.collection-product-media .collection-favorite { z-index: 1; }
+
+/* ── Избранное ── */
+.collection-product-media .collection-favorite {
+  position: absolute;
+  top: var(--cs-favorite-inset-top-grid);
+  right: var(--cs-favorite-inset-right-grid);
+  width: var(--cs-favorite-icon);
+  min-height: 30px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  background: transparent;
+}
+.collection-product[data-layout="feed"] .collection-favorite { top: var(--cs-favorite-inset-feed); right: var(--cs-favorite-inset-feed); }
+
+.collection-favorite img { width: 20px; height: 20px; max-width: none; }
+
+.collection-favorite span {
+  color: var(--cs-color-secondary);
+  font-size: var(--cs-font-favorite-count-size);
+  font-weight: var(--cs-font-favorite-count-weight);
+  line-height: var(--cs-font-favorite-count-line-height);
+}
+
+.collection-favorite-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Зона касания 44 × 44 вокруг сердца 20. */
+.collection-favorite-button::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--cs-favorite-hit-extra-y)) calc(-1 * var(--cs-favorite-hit-extra-x));
+}
+.collection-favorite-button svg {
+  display: block;
+  width: var(--cs-favorite-icon);
+  height: var(--cs-favorite-icon);
+  stroke: var(--cs-color-favorite-stroke);
+  transition: fill .15s ease, stroke .15s ease;
+}
+.collection-favorite-button.is-active svg { fill: var(--cs-color-ink); stroke: var(--cs-color-ink); }
+.collection-favorite-button.is-active span { color: var(--cs-color-ink); }
+.collection-favorite-button:focus-visible { outline: 2px solid var(--cs-color-ink); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Продан: декоративный «+» в правом нижнем углу фото ── */
+.collection-sold-mark {
+  position: absolute;
+  z-index: 1;
+  right: var(--cs-sold-mark-inset-grid);
+  bottom: var(--cs-sold-mark-inset-grid);
+  width: var(--cs-sold-mark-size-grid);
+  height: var(--cs-sold-mark-size-grid);
+  display: grid;
+  place-items: center;
+  border-radius: var(--cs-sold-mark-radius-grid);
+  background: var(--cs-color-sold-mark-background);
+  -webkit-backdrop-filter: blur(var(--cs-sold-mark-blur)) saturate(140%);
+  backdrop-filter: blur(var(--cs-sold-mark-blur)) saturate(140%);
+  pointer-events: none;
+  user-select: none;
+}
+.collection-sold-mark img {
+  display: block;
+  width: var(--cs-sold-mark-icon-grid);
+  height: var(--cs-sold-mark-icon-grid);
+  max-width: none;
+  opacity: var(--cs-sold-mark-icon-opacity);
+  transform: rotate(45deg); /* значок — косой крестик, повёрнутый в «+» */
+}
+.collection-product[data-layout="feed"] .collection-sold-mark {
+  right: var(--cs-sold-mark-inset-feed);
+  bottom: var(--cs-sold-mark-inset-feed);
+  width: var(--cs-sold-mark-size-feed);
+  height: var(--cs-sold-mark-size-feed);
+  border-radius: var(--cs-sold-mark-radius-feed);
+}
+.collection-product[data-layout="feed"] .collection-sold-mark img { width: var(--cs-sold-mark-icon-feed); height: var(--cs-sold-mark-icon-feed); }
+
+/* ── Подпись ── */
+.collection-product-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-details);
+}
+
+.collection-product-condition {
+  color: var(--cs-color-secondary);
+  font-size: var(--cs-font-condition-size);
+  font-weight: var(--cs-font-condition-weight);
+  line-height: var(--cs-font-condition-line-height);
+}
+
+.collection-product-name,
+.collection-price {
+  color: var(--cs-color-ink);
+  font-size: var(--cs-font-title-size);
+  font-weight: var(--cs-font-title-weight);
+  line-height: var(--cs-font-title-line-height);
+}
+
+.collection-product-brand { font-weight: var(--cs-font-title-brand-weight); }
+
+/* Со скидкой: новая цена (вес 400) → старая (secondary, зачёркнута). В строку через 6; если не помещается —
+   старая цена переносится строкой ниже (зазор 2), новая всегда первой. */
+.collection-price--discount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--cs-gap-discount-inline);
+  row-gap: var(--cs-gap-discount-wrap);
+}
+.collection-price__current {
+  font-weight: var(--cs-font-price-discounted-weight);
+  white-space: nowrap;
+}
+.collection-price__original {
+  color: var(--cs-color-secondary);
+  font-weight: var(--cs-font-price-original-weight);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+/* Продан. */
+.collection-product-sale-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cs-gap-sale-state);
+}
+.collection-sold-status {
+  color: var(--cs-color-sold-status);
+  font-size: var(--cs-font-sold-status-size);
+  font-weight: var(--cs-font-sold-status-weight);
+  line-height: var(--cs-font-sold-status-line-height);
+}
+.collection-historical-label {
+  color: var(--cs-color-secondary);
+  font-size: var(--cs-font-sold-note-size);
+  font-weight: var(--cs-font-sold-note-weight);
+  line-height: var(--cs-font-sold-note-line-height);
+}
+
+/* Яндекс Сплит. */
+.collection-split {
+  width: max-content;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cs-color-split-amount);
+  font-size: var(--cs-font-split-size);
+  font-weight: var(--cs-font-split-weight);
+  line-height: var(--cs-font-split-line-height);
+  letter-spacing: var(--cs-font-split-letter-spacing);
+  white-space: nowrap;
+}
+.collection-split-mark { display: grid; width: 9px; height: 11px; flex: 0 0 9px; place-items: center; }
+.collection-split-mark img { width: 9px; height: 11px; max-width: none; object-fit: contain; }
+.collection-split-amount { color: var(--cs-color-split-amount); }
+.collection-split-terms { color: var(--cs-color-split-terms); }
+
+/* ── Плотная сетка: только фото ── */
+.catalog-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--cs-color-media-background);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.catalog-tile:focus-visible { outline: 2px solid var(--cs-color-ink); outline-offset: -2px; }
+.catalog-tile-image { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* Текст только для экранного диктора. */
+.cs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

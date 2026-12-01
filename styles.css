@@ -367,7 +367,7 @@ html[data-device="duo"][data-duo-orientation="portrait"]{--duo-margin:40px;--duo
 html[data-device="duo"][data-duo-orientation="portrait"] .gallery{aspect-ratio:auto;height:calc((50vw - 2 * var(--duo-seam)) * 4 / 3);background:#fff}
 html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide{flex-basis:50%;box-sizing:border-box;padding:0 var(--duo-seam);background:#fff}
 html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide img{background:#faf8f4}
-html[data-device="duo"][data-duo-orientation="portrait"] .product-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:var(--space-7);padding:32px var(--duo-margin) 136px}
+html[data-device="duo"][data-duo-orientation="portrait"] .product-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:var(--space-7);padding:32px var(--duo-margin) 0}
 html[data-device="duo"][data-duo-orientation="portrait"] .product-content > *{grid-column:1 / -1}
 html[data-device="duo"][data-duo-orientation="portrait"] .product-content > .intro-block{grid-column:1}
 html[data-device="duo"][data-duo-orientation="portrait"] .product-content > .delivery-card{grid-column:2}
@@ -395,3 +395,33 @@ html[data-device="duo"][data-duo-orientation="landscape"] .product-page::before{
 html[data-device="duo"] .support-popup-layer{width:100%}
 html[data-device="duo"] .support-popup-layer .popup--sheet .popup__panel{max-width:504px;margin-inline:auto} /* card keeps its iPhone width */
 html[data-device="duo"] .support-popup-layer .popup--sheet.popup--full .popup__panel{max-width:520px}
+/* «Вы недавно смотрели» (iPhone Duo only, recent-products.js). Cards = the catalogue's product snippet (grid layout,
+   3:4 photo); grid per the snippet spec for Duo (gaps 28 × 12). Heading = the page's shelf heading style
+   («Что поместится…»: 16/23 regular). Portrait: after the last section on the page's 40 px grid, 3 columns × 2 rows.
+   Landscape: a full-width white sheet after the two panes (to the status-bar column), 4 columns × 1 row; it slides
+   over the fixed photo column like the phone's overlap, and the purchase bar steps aside while it is under the bar. */
+.recent{position:relative;z-index:1;background:#fff}
+.recent[hidden]{display:none}
+.recent__title{margin:0 0 var(--space-5);color:var(--ink);font-size:16px;font-weight:400;line-height:23px}
+.recent__grid{display:grid;gap:28px 12px}
+.recent .collection-product{opacity:0;transform:translate3d(0,16px,0);transition:opacity 480ms cubic-bezier(.2,.8,.2,1),transform 560ms cubic-bezier(.2,.8,.2,1)}
+.recent.is-revealed .collection-product{opacity:1;transform:none}
+.recent.is-revealed .collection-product:nth-child(2){transition-delay:50ms}
+.recent.is-revealed .collection-product:nth-child(3){transition-delay:100ms}
+.recent.is-revealed .collection-product:nth-child(4){transition-delay:150ms}
+.recent.is-revealed .collection-product:nth-child(5){transition-delay:200ms}
+.recent.is-revealed .collection-product:nth-child(6){transition-delay:250ms}
+@media (prefers-reduced-motion:reduce){.recent .collection-product{transform:none;transition:opacity 200ms linear;transition-delay:0ms!important}}
+html[data-device="duo"] .product-content{padding-bottom:0}
+html[data-device="duo"][data-duo-orientation="portrait"] .recent{padding:var(--space-7) var(--duo-margin) 136px}
+html[data-device="duo"][data-duo-orientation="portrait"] .recent__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-device="duo"][data-duo-orientation="landscape"] .product-content{padding-bottom:var(--space-7)}
+html[data-device="duo"][data-duo-orientation="landscape"] .recent{padding:var(--space-7) calc(var(--duo-safe-right,70px) + 24px) calc(var(--duo-safe-bottom,20px) + 48px) 24px}
+html[data-device="duo"][data-duo-orientation="landscape"] .recent__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-device="duo"][data-duo-orientation="landscape"] .recent .collection-product:nth-child(n+5){display:none}
+html[data-device="duo"][data-duo-orientation="landscape"] .bottom-bar,html[data-device="duo"][data-duo-orientation="landscape"] .support-fab{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease}
+html[data-device="duo"][data-duo-orientation="landscape"].is-recent-reached .bottom-bar,html[data-device="duo"][data-duo-orientation="landscape"].is-recent-reached .support-fab{transform:translate3d(0,24px,0);opacity:0;pointer-events:none}
+.recent p{margin:0} /* the snippet's caption lines carry their own spacing (catalogue resets paragraph margins) */
+/* Landscape: at the end of the page the shelf fills the screen (no strip of photo left above it); its heading starts
+   at the same height as the information pane's first line. */
+html[data-device="duo"][data-duo-orientation="landscape"] .recent{min-height:100vh;box-sizing:border-box;padding-top:calc(var(--duo-safe-top,24px) + 72px)}

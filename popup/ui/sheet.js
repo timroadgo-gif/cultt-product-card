@@ -1,8 +1,8 @@
 // Popup sheet skeleton blocks (css/sheet.css). Popups compose these instead of writing their own layout.
 // Text arrives as given by the source design; nothing here rewrites or adds copy.
-import { createButton } from "../../design-system/components/button/button.js?v=b7ff00738e8b";
-import { createIcon } from "../../design-system/icons/icon.js?v=b7ff00738e8b";
-import { createTextAction } from "../../design-system/components/text-action/text-action.js?v=b7ff00738e8b";
+import { createButton } from "../../design-system/components/button/button.js?v=7a9bda06694e";
+import { createIcon } from "../../design-system/icons/icon.js?v=7a9bda06694e";
+import { createTextAction } from "../../design-system/components/text-action/text-action.js?v=7a9bda06694e";
 
 export function node(tag, className, children = []) {
   const n = document.createElement(tag);

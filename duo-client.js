@@ -5,7 +5,7 @@
 //     the portrait / landscape layouts in styles.css («iPhone Duo» section);
 //   • rotation keeps the reading position: the share of the page already scrolled is restored after the re-layout
 //     (the iframe is resized, never reloaded, so photo, product state, popups and inputs are kept as they are).
-import { setupDuoScreen } from './duo-template/src/client.js?v=b7ff00738e8b';
+import { setupDuoScreen } from './duo-template/src/client.js?v=7a9bda06694e';
 
 export const isDuo = () => document.documentElement.dataset.device === 'duo';
 
