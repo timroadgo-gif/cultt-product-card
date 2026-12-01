@@ -2,8 +2,8 @@
 // 3:4 photo on the left, brand + model and price beside it — directly under the gallery (user's reference). Rendered from data
 // (similar-products.data.js); shown only when the scenario lists the 'similar' section (html[data-sections], styles.css).
 // Items have no destination yet, so they are not links (no fake navigation).
-import { SIMILAR_CAROUSEL } from './similar-products.data.js?v=7a9bda06694e';
-import { createIcon } from './design-system/icons/icon.js?v=7a9bda06694e';
+import { SIMILAR_CAROUSEL } from './similar-products.data.js?v=533f7c4f380a';
+import { createIcon } from './design-system/icons/icon.js?v=533f7c4f380a';
 
 const formatPrice = value => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`;
 

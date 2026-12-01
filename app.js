@@ -1,19 +1,19 @@
 // UI Kit (../IOS:UI Agent/design-system via the design-system link): icons from the approved registry, glass controls
 // through GlassIconButton (live Liquid Glass engine), actions through Button. No local icon or glass implementations.
-import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=7a9bda06694e';
-import { META as ICON_META } from './design-system/icons/icons.generated.js?v=7a9bda06694e';
-import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=7a9bda06694e';
-import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=7a9bda06694e';
-import { createButton } from './design-system/components/button/button.js?v=7a9bda06694e';
-import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=7a9bda06694e';
-import { setupDuoClient } from './duo-client.js?v=7a9bda06694e';
-import { initRecentShelf } from './recent-products.js?v=7a9bda06694e';
+import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=533f7c4f380a';
+import { META as ICON_META } from './design-system/icons/icons.generated.js?v=533f7c4f380a';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=533f7c4f380a';
+import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=533f7c4f380a';
+import { createButton } from './design-system/components/button/button.js?v=533f7c4f380a';
+import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=533f7c4f380a';
+import { setupDuoClient } from './duo-client.js?v=533f7c4f380a';
+import { initRecentShelf } from './recent-products.js?v=533f7c4f380a';
 setupDuoClient();
-import { goToIndex } from './navigation.js?v=7a9bda06694e';
-import { renderSimilarProducts } from './similar-products.js?v=7a9bda06694e';
-import { initSupport } from './support.js?v=7a9bda06694e';
-import { initCostPerWear } from './cost-per-wear.js?v=7a9bda06694e';
-import { createPagePopups } from './popups.js?v=7a9bda06694e';
+import { goToIndex } from './navigation.js?v=533f7c4f380a';
+import { renderSimilarProducts } from './similar-products.js?v=533f7c4f380a';
+import { initSupport } from './support.js?v=533f7c4f380a';
+import { initCostPerWear } from './cost-per-wear.js?v=533f7c4f380a';
+import { createPagePopups } from './popups.js?v=533f7c4f380a';
 
 renderSimilarProducts(document.getElementById('similarList'));
 
