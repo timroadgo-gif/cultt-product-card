@@ -375,10 +375,17 @@ html[data-device="duo"][data-duo-orientation="portrait"] .bottom-bar{padding-lef
 html[data-device="duo"][data-duo-orientation="portrait"] .support-fab{right:calc(var(--duo-margin) + 6px)}
 
 html[data-device="duo"][data-duo-orientation="landscape"]{--duo-media:round(down,calc(100vh * 3 / 4),1px)} /* whole pixels: the scroller snaps to integer offsets */
-html[data-device="duo"][data-duo-orientation="landscape"] .product-page{padding-left:var(--duo-media);padding-right:var(--duo-safe-right,70px)}
-html[data-device="duo"][data-duo-orientation="landscape"] .gallery{position:fixed;top:0;left:0;bottom:0;width:var(--duo-media);height:100vh;aspect-ratio:auto}
+html[data-device="duo"][data-duo-orientation="landscape"] .product-page{display:grid;grid-template-columns:var(--duo-media) minmax(0,1fr);align-items:start;padding-right:var(--duo-safe-right,70px)}
+/* v4 (user): no fixed photo layer — the photo column is sticky INSIDE the two-column section, so it stays still while the
+   information scrolls and leaves together with it once the information ends; the shelf follows in normal flow. */
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery{position:sticky;top:0;grid-column:1;width:auto;height:100vh;aspect-ratio:auto}
+html[data-device="duo"][data-duo-orientation="landscape"] .product-content{grid-column:2}
 html[data-device="duo"][data-duo-orientation="landscape"] .product-content{padding-top:calc(var(--duo-safe-top,24px) + 72px)} /* editorial air above the information (user, 2026-12-01: +44) */
-html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar{left:0;width:var(--duo-media);transform:none}
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar{left:0;width:var(--duo-media);transform:none;transition:width 360ms cubic-bezier(.2,.8,.2,1),background-color 220ms ease,border-color 220ms ease}
+/* Past the photo column: Back stays top-left, Share + Bag glide to the top-right of the content (left of the status-bar
+   column) — the same bar, only wider (app.js toggles .is-wide). */
+html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar.is-wide{width:calc(100vw - var(--duo-safe-right,70px))}
+@media (prefers-reduced-motion:reduce){html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar{transition:none}}
 html[data-device="duo"][data-duo-orientation="landscape"] .gallery__topbar-title{display:none}
 html[data-device="duo"][data-duo-orientation="landscape"] .bottom-bar{left:var(--duo-media);right:var(--duo-safe-right,70px);width:auto;transform:none;padding:12px 24px calc(var(--duo-safe-bottom,20px) + 12px)}
 html[data-device="duo"][data-duo-orientation="landscape"] .toast{left:calc(var(--duo-media) + (100vw - var(--duo-media) - var(--duo-safe-right,70px)) / 2);max-width:calc(100vw - var(--duo-media) - var(--duo-safe-right,70px) - 32px)}
@@ -386,7 +393,7 @@ html[data-device="duo"][data-duo-orientation="landscape"] .support-fab{right:cal
 html[data-device="duo"][data-duo-orientation="landscape"] .hub__inner{padding-top:calc(var(--duo-safe-top,24px) + 32px);padding-right:calc(var(--duo-safe-right,70px) + 24px)}
 /* Landscape: the information pane scrolls up to the screen edge; a white band over the top safe area keeps text from
    running under the rounded corner (the photo pane needs none — it does not scroll vertically). */
-html[data-device="duo"][data-duo-orientation="landscape"] .product-page::before{content:"";position:fixed;z-index:15;top:0;left:var(--duo-media);right:var(--duo-safe-right,70px);height:var(--duo-safe-top,24px);background:#fff;pointer-events:none}
+html[data-device="duo"][data-duo-orientation="landscape"]:not(.is-duo-past) .product-page::before{content:"";position:fixed;z-index:15;top:0;left:var(--duo-media);right:var(--duo-safe-right,70px);height:var(--duo-safe-top,24px);background:#fff;pointer-events:none}
 /* Popups (support, cost per wear): the dim/blur backdrop must cover the whole screen, not a centred 520 strip; the
    card / sheet keeps its own max width and stays centred on the screen. */
 html[data-device="duo"] .support-popup-layer{width:100%}
@@ -395,8 +402,8 @@ html[data-device="duo"] .support-popup-layer .popup--sheet.popup--full .popup__p
 /* «Вы недавно смотрели» (iPhone Duo only, recent-products.js). Cards = the catalogue's product snippet (grid layout,
    3:4 photo); grid per the snippet spec for Duo (gaps 28 × 12). Heading = the page's shelf heading style
    («Что поместится…»: 16/23 regular). Portrait: after the last section on the page's 40 px grid.
-   Landscape: a full-width white sheet after the two panes (to the status-bar column); it slides
-   over the fixed photo column like the phone's overlap, and the purchase bar steps aside while it is under the bar. */
+   Landscape: a full-width white sheet after the two panes (to the status-bar column); it follows
+   the two-column section in normal flow; the purchase bar stays pinned. */
 .recent{position:relative;z-index:1;background:#fff}
 .recent[hidden]{display:none}
 /* v2 (user): one horizontal row, native horizontal scrolling (proximity snap to card starts), no visible scrollbar;
@@ -420,9 +427,9 @@ html[data-device="duo"][data-duo-orientation="landscape"] .product-content{paddi
 html[data-device="duo"][data-duo-orientation="landscape"] .recent{--recent-card:172px;padding:var(--space-7) var(--duo-safe-right,70px) calc(var(--duo-safe-bottom,20px) + 48px) 0}
 html[data-device="duo"][data-duo-orientation="landscape"] .recent__title{margin-left:24px}
 html[data-device="duo"][data-duo-orientation="landscape"] .recent__grid{--recent-inset:24px;margin:0}
-html[data-device="duo"][data-duo-orientation="landscape"] .bottom-bar,html[data-device="duo"][data-duo-orientation="landscape"] .support-fab{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease}
-html[data-device="duo"][data-duo-orientation="landscape"].is-recent-reached .bottom-bar,html[data-device="duo"][data-duo-orientation="landscape"].is-recent-reached .support-fab{transform:translate3d(0,24px,0);opacity:0;pointer-events:none}
 .recent p{margin:0} /* the snippet's caption lines carry their own spacing (catalogue resets paragraph margins) */
 /* Landscape: at the end of the page the shelf fills the screen (no strip of photo left above it); its heading starts
    at the same height as the information pane's first line. */
-html[data-device="duo"][data-duo-orientation="landscape"] .recent{min-height:100vh;box-sizing:border-box;padding-top:calc(var(--duo-safe-top,24px) + 72px)}
+/* v4: «В корзину» + wishlist stay pinned in the right column over the shelf too; the shelf ends above them
+   (bar 94 + 24); it is exactly one screen tall so the page ends when the two-column section has fully left. */
+html[data-device="duo"][data-duo-orientation="landscape"] .recent{min-height:100vh;box-sizing:border-box;padding-top:calc(var(--duo-safe-top,24px) + 72px);padding-bottom:118px} /* one screen tall: the two-column section scrolls away completely, the heading lands where the information started */

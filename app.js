@@ -1,19 +1,19 @@
 // UI Kit (../IOS:UI Agent/design-system via the design-system link): icons from the approved registry, glass controls
 // through GlassIconButton (live Liquid Glass engine), actions through Button. No local icon or glass implementations.
-import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=533f7c4f380a';
-import { META as ICON_META } from './design-system/icons/icons.generated.js?v=533f7c4f380a';
-import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=533f7c4f380a';
-import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=533f7c4f380a';
-import { createButton } from './design-system/components/button/button.js?v=533f7c4f380a';
-import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=533f7c4f380a';
-import { setupDuoClient } from './duo-client.js?v=533f7c4f380a';
-import { initRecentShelf } from './recent-products.js?v=533f7c4f380a';
+import { createIcon, applyPresentation } from './design-system/icons/icon.js?v=d16fb4fcc835';
+import { META as ICON_META } from './design-system/icons/icons.generated.js?v=d16fb4fcc835';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=d16fb4fcc835';
+import { createIconButtonGroup } from './design-system/components/icon-button-group/icon-button-group.js?v=d16fb4fcc835';
+import { createButton } from './design-system/components/button/button.js?v=d16fb4fcc835';
+import { createGalleryPager } from './design-system/components/gallery-pager/gallery-pager.js?v=d16fb4fcc835';
+import { setupDuoClient } from './duo-client.js?v=d16fb4fcc835';
+import { initRecentShelf } from './recent-products.js?v=d16fb4fcc835';
 setupDuoClient();
-import { goToIndex } from './navigation.js?v=533f7c4f380a';
-import { renderSimilarProducts } from './similar-products.js?v=533f7c4f380a';
-import { initSupport } from './support.js?v=533f7c4f380a';
-import { initCostPerWear } from './cost-per-wear.js?v=533f7c4f380a';
-import { createPagePopups } from './popups.js?v=533f7c4f380a';
+import { goToIndex } from './navigation.js?v=d16fb4fcc835';
+import { renderSimilarProducts } from './similar-products.js?v=d16fb4fcc835';
+import { initSupport } from './support.js?v=d16fb4fcc835';
+import { initCostPerWear } from './cost-per-wear.js?v=d16fb4fcc835';
+import { createPagePopups } from './popups.js?v=d16fb4fcc835';
 
 renderSimilarProducts(document.getElementById('similarList'));
 
@@ -96,8 +96,13 @@ function updateTopbar() {
   const besideContent = document.documentElement.dataset.duoOrientation === 'landscape';
   const solid = !besideContent && productContent.getBoundingClientRect().top <= topbar.offsetHeight;
   topbar.classList.toggle('is-scrolled', solid);
+  // Landscape: once the photo column has left the screen, the bar widens (Share + Bag move to the top-right) and the
+  // buttons stop refracting the photo snapshot (they sit over the white shelf now).
+  const pastPhotos = besideContent && document.querySelector('.gallery').getBoundingClientRect().bottom <= topbar.offsetHeight;
+  topbar.classList.toggle('is-wide', pastPhotos);
+  document.documentElement.classList.toggle('is-duo-past', pastPhotos);
   // Over the solid bar the glass buttons refract the bar, not the page under it (UI Kit: data-glass-backdrop).
-  if (solid) topbar.dataset.glassBackdrop = 'solid';
+  if (solid || pastPhotos) topbar.dataset.glassBackdrop = 'solid';
   else delete topbar.dataset.glassBackdrop;
 }
 

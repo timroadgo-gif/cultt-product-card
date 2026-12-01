@@ -6,10 +6,10 @@
 //   устройство → приложение  { type: 'duo:prepare-rotate', to }   перед поворотом (приложение запоминает фокус)
 //   приложение → устройство  { type: 'duo:ready-to-rotate' }       ответ (не дольше 200 мс, иначе поворот идёт сам)
 //   приложение → устройство  { type: 'duo:status', tone }          'light' | 'dark' — цвет строки состояния
-import { DUO_SPEC, outerSize } from './spec.js?v=533f7c4f380a';
-import { createDuoFrame } from './frame.js?v=533f7c4f380a';
-import { createStatusBar } from './status-bar.js?v=533f7c4f380a';
-import { animateRotation } from './orientation.js?v=533f7c4f380a';
+import { DUO_SPEC, outerSize } from './spec.js?v=d16fb4fcc835';
+import { createDuoFrame } from './frame.js?v=d16fb4fcc835';
+import { createStatusBar } from './status-bar.js?v=d16fb4fcc835';
+import { animateRotation } from './orientation.js?v=d16fb4fcc835';
 
 export function createDuoDevice({ src, content, title = 'Приложение на iPhone Duo', orientation = 'portrait', time, spec = DUO_SPEC, onOrientationChange } = {}) {
   let current = orientation;

@@ -1,6 +1,6 @@
 // Button factory. Returns a <button> styled by button.css; state is switched with setButtonState().
 // `icon` is a registered icon name (see ../../icons/registry.json) or SVG markup using currentColor; either way every state recolours it.
-import { createIcon } from "../../icons/icon.js?v=533f7c4f380a";
+import { createIcon } from "../../icons/icon.js?v=d16fb4fcc835";
 
 const VARIANTS = ["primary", "secondary"];
 const SIZES = ["large"];
