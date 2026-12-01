@@ -1,7 +1,7 @@
 // One Popup System host for the product page (IOS:UI Agent/playground host via ./popup → playground/js): one popup at a
 // time, its own fixed layer above the page, the product screen inert while open, page scroll locked.
-import { createHost } from './popup/popup-host.js?v=d16fb4fcc835';
-import { node } from './popup/ui/sheet.js?v=d16fb4fcc835';
+import { createHost } from './popup/popup-host.js?v=5f226d15d85c';
+import { node } from './popup/ui/sheet.js?v=5f226d15d85c';
 
 export function createPagePopups(screen) {
   const layer = node('div', 'popup-layer support-popup-layer');

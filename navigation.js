@@ -6,9 +6,9 @@
 // Transition: iOS-style push — the card enters from the right over the index, the index drifts 30 % left; pop reverses it.
 // An interrupted transition reverses from where it is. Safari's own swipe-back animation (hasUAVisualTransition) is
 // not doubled, and reduced motion switches screens instantly.
-import { createIcon } from './design-system/icons/icon.js?v=d16fb4fcc835';
+import { createIcon } from './design-system/icons/icon.js?v=5f226d15d85c';
 
-import { PRODUCT_STATES, SCENARIOS } from './navigation-data.js?v=d16fb4fcc835';
+import { PRODUCT_STATES, SCENARIOS } from './navigation-data.js?v=5f226d15d85c';
 export { PRODUCT_STATES, SCENARIOS };
 
 const INDEX_TITLE = 'Прототипы — THE CULTT';

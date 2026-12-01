@@ -358,14 +358,18 @@ html[data-device="duo"] .bottom-bar{max-width:none;padding-bottom:max(36px,calc(
 html[data-device="duo"] .hub__inner{padding-top:calc(var(--duo-safe-top,68px) + 32px);padding-bottom:calc(var(--duo-safe-bottom,20px) + 32px)}
 html[data-device="duo"] .hub__device{display:none}
 
-/* Portrait v2 (2026-12-01, user: v1 read as a stretched phone): editorial two-up gallery — two photos side by side,
-   each a strict 3:4 (cover on an exact 3:4 box, nothing cropped or letterboxed), split by a 2 px white seam; it still
-   scrolls one photo per swipe with the same loop and pager. Below it the information runs as one column on 40 px side
+html[data-device="duo"][data-duo-orientation="portrait"]{--duo-margin:40px;--duo-bar-h:98px} /* bar = 12 + 50 + 36 */
+/* Portrait v4 (user, 2026-12-01): one photo at a time, edge to edge, strict 3:4 (626 × 834.7 of 890) — the photograph is
+   the first screen; it scrolls away normally (not pinned, no overlap) and the information follows below it. The pinned
+   «В корзину» bar keeps its white plate only below the photo's lower edge (--photo-edge, app.js), so it never covers the
+   picture, and the pager / counter sit
+   just above the bar instead of under it. */
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery{position:relative;aspect-ratio:3 / 4;height:auto}
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery__pager{bottom:calc(var(--space-3) + 11px + max(0px, 100vw * 4 / 3 - 100vh + var(--duo-bar-h)))}
+html[data-device="duo"][data-duo-orientation="portrait"] .gallery__counter{bottom:calc(var(--space-3) + 2px + max(0px, 100vw * 4 / 3 - 100vh + var(--duo-bar-h)))}
+html[data-device="duo"][data-duo-orientation="portrait"] .bottom-bar{background:linear-gradient(to bottom,transparent var(--photo-edge,0px),#fff var(--photo-edge,0px))}
+/* Portrait v2–v3 (superseded gallery: two-up, replaced by v4 above). Below it the information runs as one column on 40 px side
    margins (content 546); «В корзину» + wishlist align to the same margins. */
-html[data-device="duo"][data-duo-orientation="portrait"]{--duo-margin:40px;--duo-seam:1px}
-html[data-device="duo"][data-duo-orientation="portrait"] .gallery{aspect-ratio:auto;height:calc((50vw - 2 * var(--duo-seam)) * 4 / 3);background:#fff}
-html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide{flex-basis:50%;box-sizing:border-box;padding:0 var(--duo-seam);background:#fff}
-html[data-device="duo"][data-duo-orientation="portrait"] .gallery__slide img{background:#faf8f4}
 /* v3 (user): one vertical flow on the same 40 px margins — category/article, name, price + Split, city, fitting, pickup,
    delivery options, condition and the rest; the page's own 48 px section rhythm separates the groups. */
 html[data-device="duo"][data-duo-orientation="portrait"] .product-content{padding:32px var(--duo-margin) 0}
