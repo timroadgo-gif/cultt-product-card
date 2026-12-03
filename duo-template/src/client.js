@@ -4,7 +4,7 @@
 //   • html[data-duo-nav="bar|rail"]                      — где должна стоять навигация приложения;
 //   • CSS-переменные: --duo-safe-top/right/bottom/left, --duo-nav-rail-width/-item/-right/-bottom.
 // env(safe-area-inset-*) внутри iframe всегда 0 — используйте эти переменные.
-import { DUO_SPEC } from './spec.js?v=5f226d15d85c';
+import { DUO_SPEC } from './spec.js?v=569dd0db607c';
 
 const px = (v) => `${v}px`;
 

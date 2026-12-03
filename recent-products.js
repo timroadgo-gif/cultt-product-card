@@ -1,12 +1,12 @@
-// «Вы недавно смотрели» — iPhone Duo product card only (html[data-device="duo"]). Cards = the catalogue's product
+// «Вы недавно смотрели» — at the bottom of the product card (phone and iPhone Duo). Cards = the catalogue's product
 // snippet (UI Kit package «Сниппет товара», copy in product-snippet/): its documented non-React markup and classes,
 // state/price text from its model.js, heart path from its component — no new card design. Grid «grid» layout: 3:4
 // photo, condition, brand + model, price, favourite counter (toggles locally; the catalogue persists it, here there is
 // no account). Cards have no destination in this prototype, so they are not links (same as «Похожие товары»).
 // Landscape: the section is a full-width row after the two-column section (normal flow, the purchase bar stays
 // pinned). Cards rise in once when the shelf first appears. All driven by native scrolling — no snapping.
-import { describeSnippet } from './product-snippet/src/model.js?v=5f226d15d85c';
-import { RECENT_PRODUCTS } from './recent-products.data.js?v=5f226d15d85c';
+import { describeSnippet } from './product-snippet/src/model.js?v=569dd0db607c';
+import { RECENT_PRODUCTS } from './recent-products.data.js?v=569dd0db607c';
 
 const HEART_PATH = 'M13.1076 4.16667C11.755 4.16667 10.587 4.69028 10 5.90278C9.41301 4.69028 8.245 4.16667 6.89235 4.16667C4.95338 4.16667 3.38235 5.87292 3.38235 7.97292C3.38235 10.0729 4.58478 11.9979 6.1386 13.5792C7.69243 15.1604 10 16.6667 10 16.6667C10 16.6667 12.2328 15.1854 13.8614 13.5792C15.5985 11.8667 16.6176 10.0792 16.6176 7.97292C16.6176 5.86667 15.0466 4.16667 13.1076 4.16667Z';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -57,7 +57,7 @@ function snippet(product) {
 export function initRecentShelf() {
   const root = document.documentElement;
   const section = document.getElementById('recentShelf');
-  if (!section || root.dataset.device !== 'duo') return;
+  if (!section) return;
   const grid = section.querySelector('.recent__grid');
   grid.replaceChildren(...RECENT_PRODUCTS.map(snippet));
   section.hidden = false;

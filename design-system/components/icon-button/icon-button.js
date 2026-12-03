@@ -4,8 +4,8 @@
 // <button> keeps the 44 × 44 hit area around it. The surface refracts through the shared Liquid Glass engine
 // (glass/engine.js); refraction: false keeps the CSS material only (e.g. a control that is not painted until focused).
 // This file never styles glass or resizes icon geometry itself.
-import { createIcon } from "../../icons/icon.js?v=5f226d15d85c";
-import { applyGlass } from "../../glass/glass.js?v=5f226d15d85c";
+import { createIcon } from "../../icons/icon.js?v=569dd0db607c";
+import { applyGlass } from "../../glass/glass.js?v=569dd0db607c";
 
 const MATERIALS = ["glass-light"]; // IconButton / Glass / Light / 44 is the only approved variant
 

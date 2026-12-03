@@ -121,7 +121,7 @@ html[data-availability="sold"] .split-row,html[data-availability="sold"] .split-
    «Состояние». -16 px block margins cancel the row's own 16 px padding, so the 48 px section rhythm is unchanged; the
    expanded content reuses the delivery block's rows (city line → options 24, icon + title → text 8) and ends 16 px above
    the row's edge, i.e. 48 px above «Состояние». Other variants: the accordion is absent and the open block stays. */
-html:not([data-sections~="delivery-accordion"]) .delivery-accordion,html[data-sections~="delivery-accordion"] .delivery-card,html[data-availability="sold"] .delivery-accordion{display:none}
+html[data-availability="sold"] .delivery-accordion{display:none}
 .delivery-accordion{margin:calc(var(--space-4) * -1) 0}
 .delivery-accordion .accordion__body>.delivery-accordion__content{display:flex;flex-direction:column;padding:var(--space-1) 0 var(--space-4)}
 .delivery-accordion .delivery-option__title{color:var(--ink)}
@@ -437,3 +437,29 @@ html[data-device="duo"][data-duo-orientation="landscape"] .recent__grid{--recent
 /* v4: «В корзину» + wishlist stay pinned in the right column over the shelf too; the shelf ends above them
    (bar 94 + 24); it is exactly one screen tall so the page ends when the two-column section has fully left. */
 html[data-device="duo"][data-duo-orientation="landscape"] .recent{min-height:100vh;box-sizing:border-box;padding-top:calc(var(--duo-safe-top,24px) + 72px);padding-bottom:118px} /* one screen tall: the two-column section scrolls away completely, the heading lands where the information started */
+
+/* ── Section order (2026-12-03, phone card; iPhone Duo keeps its order below). Main info → Состояние → «Что поместится»
+   → product-information group (Доставка и примерка · Информация о товаре · Размер: three accordion rows with the same
+   16 px row padding and nothing between them) → service & trust (Гарантия подлинности · Оплата · Возврат) → «Вы недавно
+   смотрели». Major groups keep the page's 48 px rhythm (32 px margin + the accordion row's own 16 px padding). ── */
+html:not([data-device="duo"]) .delivery-card{display:none}
+html:not([data-device="duo"]) .details-section{margin-top:0}
+html:not([data-device="duo"]) .capacity-title{margin-top:0}
+html:not([data-device="duo"]) .delivery-accordion{margin:var(--space-6) 0 0}
+html:not([data-device="duo"])[data-availability="sold"] .delivery-accordion + .accordion{margin-top:var(--space-6)} /* sold: no delivery, the group starts with «Информация о товаре» */
+html:not([data-device="duo"]) .authenticity-card{margin-top:var(--space-6)}
+/* iPhone Duo: unchanged — open delivery block above «Состояние», accordions before «Что поместится». */
+html[data-device="duo"] .delivery-accordion{display:none}
+html[data-device="duo"] .details-section > .accordion:nth-of-type(2){order:1} /* Информация о товаре */
+html[data-device="duo"] .details-section > .accordion:nth-of-type(3){order:2} /* Размер */
+html[data-device="duo"] .details-section > .capacity-title{order:3}
+html[data-device="duo"] .details-section > .capacity-list{order:4}
+html[data-device="duo"] .details-section > .authenticity-card{order:5}
+html[data-device="duo"] .details-section > .accordion:nth-of-type(4){order:6} /* Оплата */
+html[data-device="duo"] .details-section > .accordion:nth-of-type(5){order:7} /* Возврат */
+/* «Вы недавно смотрели» on the phone card: same shelf (recent-products.js, catalogue snippet), one horizontal row at the
+   very bottom, on the page's side margins and 520 column; cards 150 so the third one peeks. */
+html:not([data-device="duo"]) .product-content{padding-bottom:0}
+html:not([data-device="duo"]) .recent{max-width:520px;margin:0 auto;padding:var(--space-7) clamp(16px,4vw,24px) 136px}
+html:not([data-device="duo"]) .recent__grid{--recent-inset:clamp(16px,4vw,24px);--recent-card:150px}
+html:not([data-device="duo"]) .recent__grid > .collection-product{flex-basis:var(--recent-card)}

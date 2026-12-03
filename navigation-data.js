@@ -16,7 +16,4 @@ export const SCENARIOS = [
   // Standard available card + floating contact-support button and popup (support.js) + cost per wear (cost-per-wear.js);
   // no similar products.
   { id: 'product-support', title: 'Связаться с поддержкой', route: '#/product/support', screen: 'product', state: 'available', sections: ['support', 'cost-per-wear'], documentTitle: 'Loewe Puzzle — THE CULTT' },
-  // Experiment: standard available card, but the city line + delivery options live in a collapsed «Доставка» accordion above
-  // «Состояние» instead of the open delivery block and «Все способы доставки» (index.html .delivery-accordion).
-  { id: 'product-delivery-accordion', title: 'Доставка — аккордеон', route: '#/product/delivery', screen: 'product', state: 'available', sections: ['delivery-accordion'], documentTitle: 'Loewe Puzzle — THE CULTT' },
 ];

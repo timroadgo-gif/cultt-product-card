@@ -1,6 +1,6 @@
 // Shared Icon component. createIcon(name, { size, label, presentation }) → <svg class="ds-icon">. Colour is inherited (currentColor).
-import { ICONS, META } from "./icons.generated.js?v=5f226d15d85c";
-import { PRESENTATIONS, compactFit } from "./presentation.js?v=5f226d15d85c";
+import { ICONS, META } from "./icons.generated.js?v=569dd0db607c";
+import { PRESENTATIONS, compactFit } from "./presentation.js?v=569dd0db607c";
 
 export const ICON_SIZES = [16, 20, 24, 32, 48]; // documented set; any px value renders proportionally
 

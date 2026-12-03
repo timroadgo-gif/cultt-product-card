@@ -2,11 +2,11 @@
 // backdrop, motion, focus, inert background, swipe-to-dismiss and state reset (DOM is rebuilt per open).
 // Guarded patterns (form): X / swipe / backdrop / Escape on a changed form open the discard Alert instead of closing.
 
-import { createIconButton } from "../design-system/components/icon-button/icon-button.js?v=5f226d15d85c";
-import { createModalBackdrop, openBackdrop, closeBackdrop } from "../design-system/backdrop/backdrop.js?v=5f226d15d85c";
-import { createAlert } from "../design-system/components/alert/alert.js?v=5f226d15d85c";
-import { createDragIndicator } from "../design-system/components/drag-indicator/drag-indicator.js?v=5f226d15d85c";
-import { dismissPolicy, DISCARD_ALERT } from "./patterns.js?v=5f226d15d85c";
+import { createIconButton } from "../design-system/components/icon-button/icon-button.js?v=569dd0db607c";
+import { createModalBackdrop, openBackdrop, closeBackdrop } from "../design-system/backdrop/backdrop.js?v=569dd0db607c";
+import { createAlert } from "../design-system/components/alert/alert.js?v=569dd0db607c";
+import { createDragIndicator } from "../design-system/components/drag-indicator/drag-indicator.js?v=569dd0db607c";
+import { dismissPolicy, DISCARD_ALERT } from "./patterns.js?v=569dd0db607c";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const FOCUSABLE = 'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])';
