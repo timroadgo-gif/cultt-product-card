@@ -1,6 +1,6 @@
 // Слой 1 — корпус устройства: рамка, экран (слот под приложение), физические детали.
 // Ничего не знает о приложении: в .duo-frame__screen кладут что угодно (iframe, DOM-узел).
-import { DUO_SPEC, outerSize } from './spec.js?v=569dd0db607c';
+import { DUO_SPEC, outerSize } from './spec.js?v=bfacb240f8a4';
 
 export function createDuoFrame({ orientation = 'portrait', spec = DUO_SPEC } = {}) {
   const root = document.createElement('div');

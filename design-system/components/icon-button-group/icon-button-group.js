@@ -1,8 +1,8 @@
 // GlassIconButtonGroup: two or three independent icon actions on ONE shared Liquid Glass capsule (e.g. [Share | Cart]).
 // The group owns layout and the shared surface (applyGlass, shape "pill" → live lens from the shared engine); every item
 // is its own <button> with its own 44 × 44 target, label and handler. No glass CSS here.
-import { createIcon } from "../../icons/icon.js?v=569dd0db607c";
-import { applyGlass } from "../../glass/glass.js?v=569dd0db607c";
+import { createIcon } from "../../icons/icon.js?v=bfacb240f8a4";
+import { applyGlass } from "../../glass/glass.js?v=bfacb240f8a4";
 
 const ICON_SIZES = ["standard", "large"];
 

@@ -6,9 +6,10 @@
 // Transition: iOS-style push — the card enters from the right over the index, the index drifts 30 % left; pop reverses it.
 // An interrupted transition reverses from where it is. Safari's own swipe-back animation (hasUAVisualTransition) is
 // not doubled, and reduced motion switches screens instantly.
-import { createIcon } from './design-system/icons/icon.js?v=569dd0db607c';
+import { createIcon } from './design-system/icons/icon.js?v=bfacb240f8a4';
+import { createIconButton } from './design-system/components/icon-button/icon-button.js?v=bfacb240f8a4';
 
-import { PRODUCT_STATES, SCENARIOS } from './navigation-data.js?v=569dd0db607c';
+import { PRODUCT_STATES, SCENARIOS } from './navigation-data.js?v=bfacb240f8a4';
 export { PRODUCT_STATES, SCENARIOS };
 
 const INDEX_TITLE = 'Прототипы — THE CULTT';
@@ -49,6 +50,14 @@ for (const scenario of SCENARIOS) {
   list.append(item);
 }
 
+// «Назад» на списке сценариев: корень прототипа → «Пространство дизайна» (cultt-nav: шаг назад в истории, если хаб
+// прямо позади, иначе адрес хаба). Та же стеклянная кнопка, что «Назад» на карточке (UI Kit GlassIconButton).
+const indexBack = createIconButton({ icon: 'arrow-left', ariaLabel: 'Назад', iconSize: 'large', onClick: () => window.culttNav?.backToHub() });
+const indexBackSlot = document.createElement('div');
+indexBackSlot.className = 'hub__back'; // позиция — на обёртке: свою позицию кнопке задаёт UI Kit
+indexBackSlot.append(indexBack);
+hub.querySelector('.hub__inner').prepend(indexBackSlot);
+
 // Device prototypes: separate pages with their own simulator (not hash routes of this page). Hidden inside the frame.
 const DEVICE_PROTOTYPES = [{ title: 'iPhone Duo — карточка товара', href: './duo.html' }];
 for (const device of DEVICE_PROTOTYPES) {
@@ -74,7 +83,7 @@ applyScreenState();
 // after a direct link there is no such entry, so the card's entry is replaced by the index (never leaves the prototype).
 export function goToIndex() {
   if (history.state?.fromIndex && current === 'product') { history.back(); return; }
-  history.replaceState(null, '', location.pathname + location.search);
+  history.replaceState(window.culttNav?.withHubMark(null) ?? null, '', location.pathname + location.search);
   show('index');
 }
 
@@ -143,7 +152,7 @@ function settle() {
   product.dispatchEvent(new Event('transitionend', { bubbles: true }));
   const focusTarget = current === 'product'
     ? product.querySelector('.gallery__topbar button[aria-label="Назад"]')
-    : hub.querySelector('.hub__link');
+    : hub.querySelector('.hub__back button');
   if (document.activeElement && document.activeElement !== document.body) focusTarget?.focus({ preventScroll: true });
 }
 

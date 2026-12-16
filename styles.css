@@ -235,6 +235,8 @@ html[data-availability="sold"] .delivery-accordion{display:none}
    before first paint; during a push/pop both screens are visible and navigation.js animates them (iOS-style push). */
 .hub{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#fff;color:var(--ink)}
 .hub__inner{width:100%;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 56px) clamp(16px,4vw,24px) calc(env(safe-area-inset-bottom,0px) + 32px)}
+.hub__inner{position:relative}
+.hub__back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);left:clamp(16px,4vw,24px)}
 .hub__title{margin:0 0 var(--space-24);font-size:var(--text-heading-l-size);font-weight:400;line-height:32px}
 .hub__list{margin:0;padding:0;list-style:none;border-top:1px solid #ececec}
 .hub__link{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:56px;border-bottom:1px solid #ececec;color:var(--ink);font-size:var(--text-heading-s-size);line-height:var(--text-heading-s-line-height);text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -357,6 +359,7 @@ html[data-device="duo"] .gallery__topbar{max-width:none;padding-top:calc(var(--d
 html[data-device="duo"] .bottom-bar{max-width:none;padding-bottom:max(36px,calc(var(--duo-safe-bottom,20px) + 16px))}
 html[data-device="duo"] .hub__inner{padding-top:calc(var(--duo-safe-top,68px) + 32px);padding-bottom:calc(var(--duo-safe-bottom,20px) + 32px)}
 html[data-device="duo"] .hub__device{display:none}
+html[data-device="duo"] .hub__back{display:none} /* внутри рамки Duo выхода в хаб нет: рамка — отдельная страница */
 
 html[data-device="duo"][data-duo-orientation="portrait"]{--duo-margin:40px;--duo-bar-h:98px} /* bar = 12 + 50 + 36 */
 /* Portrait v4 (user, 2026-12-01): one photo at a time, edge to edge, strict 3:4 (626 × 834.7 of 890) — the photograph is

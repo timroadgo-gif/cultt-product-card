@@ -1,0 +1,16 @@
+/* cultt-nav.css — межстраничный переход «Пространство дизайна» ↔ прототипы (канон: cultt-design-hub/shared/).
+   Точные копии в прототипах. Нативный push/pop как у карточки товара (navigation.js): вперёд — новый экран въезжает
+   справа, прежний уходит на 30 % влево; назад — наоборот. Только transform: композитор, 120 Гц.
+   Браузеры без cross-document View Transitions просто переходят без анимации. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+@keyframes cultt-nav-in-from-right { from { transform: translateX(100%); } }
+@keyframes cultt-nav-out-to-left { to { transform: translateX(-30%); } }
+@keyframes cultt-nav-out-to-right { to { transform: translateX(100%); } }
+@keyframes cultt-nav-in-from-left { from { transform: translateX(-30%); } }
+
+html:active-view-transition-type(cultt-forward)::view-transition-old(root) { animation: 380ms cubic-bezier(.32,.72,0,1) both cultt-nav-out-to-left; }
+html:active-view-transition-type(cultt-forward)::view-transition-new(root) { animation: 380ms cubic-bezier(.32,.72,0,1) both cultt-nav-in-from-right; }
+html:active-view-transition-type(cultt-back)::view-transition-old(root) { z-index: 1; animation: 340ms cubic-bezier(.32,.72,0,1) both cultt-nav-out-to-right; }
+html:active-view-transition-type(cultt-back)::view-transition-new(root) { animation: 340ms cubic-bezier(.32,.72,0,1) both cultt-nav-in-from-left; }

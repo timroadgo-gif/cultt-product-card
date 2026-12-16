@@ -19,32 +19,40 @@
          #/product/similar = card with similar products, #/product/support = standard card + contact-support button. -->
     <!-- iPhone Duo (duo.html frames this page with ?device=duo): device + orientation before first paint. -->
     <script>(function (d) { if (/[?&]device=duo\b/.test(location.search)) { d.dataset.device = 'duo'; d.dataset.duoOrientation = innerWidth > innerHeight ? 'landscape' : 'portrait'; } })(document.documentElement);</script>
+    <!-- Общая навигация с «Пространством дизайна» (копия cultt-design-hub/shared): флаг входа из хаба и направление
+         межстраничного перехода — классический скрипт до модулей. -->
+    <script src="./cultt-nav/cultt-nav.js?v=bfacb240f8a4"></script>
     <script>(function (d, h) { var s = { '#/product/sold': ['sold', 'sold', 'at-sale'], '#/product/sold-3m': ['soldOverThreeMonths', 'sold', 'hidden'] }[h] || ['available', 'available', 'current']; d.dataset.route = h.startsWith('#/product') ? 'product' : 'index'; d.dataset.state = s[0]; d.dataset.availability = s[1]; d.dataset.price = s[2]; d.dataset.sections = { '#/product/similar': 'similar', '#/product/support': 'support cost-per-wear' }[h] || ''; })(document.documentElement, location.hash);</script>
     <link rel="preload" href="./assets/manrope-400.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="./assets/manrope-500.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./design-system/tokens/tokens.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/css/corners.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/css/glass.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/icons/icon.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/icon-button/icon-button.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/icon-button-group/icon-button-group.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/button/button.css?v=569dd0db607c" />
+    <link rel="stylesheet" href="./design-system/tokens/tokens.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/css/corners.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/css/glass.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/icons/icon.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/icon-button/icon-button.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/icon-button-group/icon-button-group.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/button/button.css?v=bfacb240f8a4" />
     <!-- Popup System (IOS:UI Agent/playground, linked as popup-css/ and popup/) for the contact-support popup;
          app tokens first so this page's own :root values in styles.css win. -->
-    <link rel="stylesheet" href="./popup-css/tokens.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/css/typography.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/css/backdrop.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/alert/alert.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/drag-indicator/drag-indicator.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/field/field.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./design-system/components/gallery-pager/gallery-pager.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./popup-css/popup.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./popup-css/sheet.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./product-snippet/tokens/snippet.tokens.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./product-snippet/src/snippet.css?v=569dd0db607c" />
-    <link rel="stylesheet" href="./styles.css?v=569dd0db607c" />
-    <meta name="build" content="569dd0db607c" />
-  <meta name="app-build" content="569dd0db607c" />
+    <link rel="stylesheet" href="./popup-css/tokens.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/css/typography.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/css/backdrop.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/alert/alert.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/drag-indicator/drag-indicator.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/field/field.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./design-system/components/gallery-pager/gallery-pager.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./popup-css/popup.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./popup-css/sheet.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./product-snippet/tokens/snippet.tokens.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./product-snippet/src/snippet.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./styles.css?v=bfacb240f8a4" />
+    <link rel="stylesheet" href="./cultt-nav/cultt-nav.css?v=bfacb240f8a4" />
+    <!-- Экран сценариев строится скриптом: первый кадр ждёт его (blocking="render", Chrome), иначе cultt-nav пропустит
+         межстраничный переход, а не покажет въезд пустого списка. Модуль и так выполняется после разбора страницы. -->
+    <meta name="cultt-nav-ready" content='#scenarioList > li, html[data-route="product"]' />
+    <script type="module" src="./app.js?v=bfacb240f8a4" blocking="render"></script>
+    <meta name="build" content="bfacb240f8a4" />
+  <meta name="app-build" content="bfacb240f8a4" />
   <script>(()=>{const m=document.querySelector('meta[name="app-build"]');if(!m||!window.fetch)return;const cur=m.content;const url=new URL('version.json',document.baseURI);const check=()=>fetch(url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.build||v.build===cur)return;const k='app-build-reload:'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}const u=new URL(location.href);u.searchParams.set('v',v.build);location.replace(u.href)}).catch(()=>{});check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('pageshow',e=>{if(e.persisted)check()})})();</script>
   </head>
   <body>
@@ -176,6 +184,5 @@
     </nav>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./app.js?v=569dd0db607c"></script>
   </body>
 </html>
